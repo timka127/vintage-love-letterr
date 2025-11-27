@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моей любимой Русе | Винтажное письмо</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;700&family=Parisienne&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --parchment: #f5e9d7;
+            --aged-paper: #f2e8d5;
+            --sepia: #704214;
+            --vintage-pink: #e8c4c4;
+            --dusty-rose: #d2a3a3;
+            --ink-color: #3a2c2c;
+            --gold: #d4af37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: #2c1a0f url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%231a1008" width="100" height="100"/><path fill="%231a1008" d="M0 0h100v100H0z"/><path fill="%23352818" d="M0 0h20v20H0zM40 40h20v20H40zM80 80h20v20H80zM0 40h20v20H0zM40 0h20v20H40zM80 40h20v20H80zM0 80h20v20H0zM40 80h20v20H40z"/></svg>');
+            color: var(--ink-color);
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23704214" d="M18.6 6.62c-1.44 0-2.8.56-3.77 1.53L12 10.66 10.48 12h.01L7.8 14.39c-.64.64-1.49.99-2.4.99-1.87 0-3.39-1.51-3.39-3.38S3.53 8.62 5.4 8.62c.91 0 1.76.35 2.44 1.03l1.13 1 1.51-1.34L9.4 8.2C8.42 7.23 7.06 6.62 5.6 6.62 2.72 6.62.4 8.94.4 11.82s2.32 5.2 5.2 5.2c1.44 0 2.8-.56 3.77-1.53l2.85-2.85.01.01L13.52 13h-.01l2.69-2.39c.64-.64 1.49-.99 2.4-.99 1.87 0 3.39 1.51 3.39 3.38s-1.52 3.38-3.39 3.38c-.9 0-1.76-.35-2.44-1.03l-1.14-1.01-1.51 1.34 1.27 1.12c1.02 1.01 2.37 1.57 3.82 1.57 2.88 0 5.2-2.32 5.2-5.2s-2.32-5.2-5.2-5.2z"/></svg>'), auto;
+        }
+
+        .book-container {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .book {
+            width: 90%;
+            max-width: 900px;
+            min-height: 600px;
+            background: var(--parchment);
+            box-shadow: 
+                0 0 30px rgba(0,0,0,0.7),
+                inset 0 0 50px rgba(0,0,0,0.1),
+                0 0 0 10px #2c1a0f,
+                0 0 0 12px #5d3c1f,
+                0 0 50px rgba(0,0,0,0.5);
+            position: relative;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .book::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 10% 10%, rgba(210, 163, 163, 0.1) 0%, transparent 5%),
+                radial-gradient(circle at 90% 90%, rgba(210, 163, 163, 0.1) 0%, transparent 5%),
+                radial-gradient(circle at 50% 50%, transparent 70%, rgba(0,0,0,0.1) 100%),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="none" width="100" height="100"/><path fill="%23f5e9d7" d="M0 0h100v100H0z"/><path fill="%23f2e8d5" d="M0 40h100v20H0z"/></svg>');
+            background-size: cover, cover, cover, 100px 100px;
+            opacity: 0.7;
+            z-index: 1;
+        }
+
+        .burned-edges {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at top left, transparent 60%, rgba(0,0,0,0.3) 100%),
+                radial-gradient(ellipse at top right, transparent 60%, rgba(0,0,0,0.3) 100%),
+                radial-gradient(ellipse at bottom left, transparent 60%, rgba(0,0,0,0.3) 100%),
+                radial-gradient(ellipse at bottom right, transparent 60%, rgba(0,0,0,0.3) 100%),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><path fill="%23000" d="M0 0h200v200H0z" opacity="0.05"/></svg>');
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 1s ease, transform 1s ease;
+            z-index: 3;
+            transform: translateX(100px);
+            pointer-events: none;
+        }
+
+        .page.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: all;
+        }
+
+        .page-content {
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+
+        .page-title {
+            font-family: 'Parisienne', cursive;
+            font-size: 42px;
+            color: var(--sepia);
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 10%;
+            width: 80%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--sepia), transparent);
+        }
+
+        .handwriting {
+            font-family: 'Parisienne', cursive;
+            font-size: 26px;
+            line-height: 1.6;
+            color: var(--ink-color);
+            text-align: justify;
+            margin-bottom: 30px;
+            position: relative;
+            padding: 20px;
+        }
+
+        .handwriting::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="none" stroke="%23d2a3a3" stroke-width="0.5" d="M10 10h80v80H10z"/></svg>');
+            background-size: 100% 100%;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .letter-image {
+            width: 300px;
+            height: 200px;
+            margin: 20px auto;
+            background: var(--aged-paper);
+            border: 8px double var(--sepia);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Parisienne', cursive;
+            font-size: 22px;
+            color: var(--sepia);
+        }
+
+        .letter-image::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border: 1px solid rgba(120, 80, 50, 0.3);
+        }
+
+        .wax-seal {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: radial-gradient(circle at 30% 30%, #c23b3b, #8b0000);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 
+                0 4px 10px rgba(0,0,0,0.3),
+                inset 2px 2px 4px rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            z-index: 10;
+        }
+
+        .wax-seal:hover {
+            transform: scale(1.1);
+        }
+
+        .seal-initials {
+            font-family: 'Parisienne', cursive;
+            font-size: 24px;
+            color: rgba(255,255,255,0.9);
+            font-weight: bold;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: var(--sepia);
+            color: var(--parchment);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .nav-btn:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .page-counter {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            color: var(--parchment);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            opacity: 0.7;
+            z-index: 100;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: var(--vintage-pink);
+            opacity: 0;
+            animation: float 8s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .music-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--sepia);
+            color: var(--parchment);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .music-toggle:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .secret-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--aged-paper);
+            padding: 30px;
+            border: 2px solid var(--sepia);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.5s ease;
+            max-width: 400px;
+            text-align: center;
+            font-family: 'Parisienne', cursive;
+            font-size: 22px;
+            color: var(--ink-color);
+        }
+
+        .secret-message.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .chat-bubble {
+            background: var(--aged-paper);
+            border: 1px solid var(--sepia);
+            border-radius: 20px;
+            padding: 15px;
+            margin: 15px 0;
+            position: relative;
+            max-width: 80%;
+            text-align: left;
+            font-size: 18px;
+        }
+
+        .chat-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 20px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid var(--aged-paper);
+        }
+
+        .chat-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -11px;
+            left: 19px;
+            width: 0;
+            height: 0;
+            border-left: 11px solid transparent;
+            border-right: 11px solid transparent;
+            border-top: 11px solid var(--sepia);
+        }
+
+        .time-stamp {
+            font-size: 14px;
+            color: var(--sepia);
+            text-align: right;
+            margin-top: 5px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="book-container">
+        <div class="book">
+            <div class="burned-edges"></div>
+            
+            <!-- Страница 1: Конверт -->
+            <div class="page active" id="page1">
+                <div class="page-content">
+                    <h1 class="page-title">Моей любимой Русе</h1>
+                    <div class="handwriting">
+                        Это письмо — моя попытка выразить словами то, что чувствует моё сердце. 
+                        Каждая строчка здесь написана с мыслями о тебе, с любовью, которая переполняет меня.
+                    </div>
+                    <div class="letter-image">
+                        Личное письмо для самой особенной девушки
+                    </div>
+                    <div class="wax-seal" id="waxSeal">
+                        <div class="seal-initials">Т&Р</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Страница 2: Знакомство -->
+            <div class="page" id="page2">
+                <div class="page-content">
+                    <h1 class="page-title">Та ночь в 5:30</h1>
+                    <div class="handwriting">
+                        Я никогда не забуду ту ночь, когда мы встретились в чате. Было уже за 5 утра, 
+                        мир спал, а мы нашли друг друга среди миллионов людей. Твои слова были как свет 
+                        в ночи, а твоё чувство юмора заставило меня смеяться так, как я не смеялся давно.
+                    </div>
+                    <div class="chat-bubble">
+                        Привет, я Руся. А ты кто, ночной совенок?
+                        <div class="time-stamp">5:32 утра</div>
+                    </div>
+                    <div class="chat-bubble" style="margin-left: auto; max-width: 70%;">
+                        Тимка. И да, совенок, который только что нашел самую красивую сову в этом лесу.
+                        <div class="time-stamp">5:34 утра</div>
+                    </div>
+                    <div class="handwriting" style="margin-top: 30px;">
+                        Мы говорили до самого утра, и с того момента я понял — ты особенная.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Страница 3: Любовь на расстоянии -->
+            <div class="page" id="page3">
+                <div class="page-content">
+                    <h1 class="page-title">Между нами километры</h1>
+                    <div class="handwriting">
+                        Расстояние было испытанием, но оно лишь укрепило наши чувства. 
+                        Каждый разговор по телефону, каждое сообщение, каждая shared песня — 
+                        всё это было кирпичиками нашего моста через километры.
+                    </div>
+                    <div class="letter-image" style="height: 150px; font-size: 18px;">
+                        "Я жду нашей встречи как чуда..."<br>
+                        - твои слова, которые я перечитывал каждый день
+                    </div>
+                    <div class="handwriting">
+                        И когда мы наконец встретились, я понял — это стоило каждого дня ожидания. 
+                        Ты была ещё прекраснее, чем в моих мечтах.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Страница 4: Признание -->
+            <div class="page" id="page4">
+                <div class="page-content">
+                    <h1 class="page-title">Ты — моя жизнь</h1>
+                    <div class="handwriting">
+                        Руся, ты не просто человек в моей жизни. Ты — сама жизнь, её смысл и дыхание. 
+                        Когда я с тобой, мир обретает краски, о которых я даже не подозревал.
+                    </div>
+                    <div class="handwriting">
+                        Ты — мой дом, моё убежище, мой нескончаемый источник радости. 
+                        Твоя доброта делает мир лучше, твой ум восхищает меня, а твоя душа — 
+                        единственное место, где моё сердце чувствует себя абсолютно спокойно.
+                    </div>
+                    <div class="handwriting">
+                        Я безумно, без памяти, бесконечно тебя люблю. Ты самый ценный и 
+                        единственный человек в моей жизни.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Страница 5: Будущее -->
+            <div class="page" id="page5">
+                <div class="page-content">
+                    <h1 class="page-title">Наше будущее</h1>
+                    <div class="handwriting">
+                        Я не знаю, что ждёт нас впереди. Но я знаю одно: я хочу идти по этому пути только с тобой.
+                    </div>
+                    <div class="handwriting">
+                        Я смотрю в будущее и вижу там нас — вместе, смеющихся над теми же шутками, 
+                        поддерживающих друг друга в трудные времена и открывающих этот мир заново.
+                    </div>
+                    <div class="handwriting">
+                        Я обещаю быть рядом. Я обещаю ценить каждую секунду, подаренную мне с тобой. 
+                        Я обещаю любить тебя сильнее с каждым новым рассветом.
+                    </div>
+                    <div class="wax-seal" style="bottom: 30px; right: 30px;">
+                        <div class="seal-initials">Т&Р</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Страница 6: Заключение -->
+            <div class="page" id="page6">
+                <div class="page-content">
+                    <h1 class="page-title">Навсегда твой</h1>
+                    <div class="handwriting">
+                        Эта любовь — величайший дар моей жизни. Ты появилась в ней, когда я меньше всего ожидал, 
+                        и стала самым прекрасным сюрпризом.
+                    </div>
+                    <div class="handwriting">
+                        Я счастлив, что встретил тебя. Счастлив, что ты есть в моей жизни. 
+                        Счастлив просто от того, что ты существуешь.
+                    </div>
+                    <div class="handwriting">
+                        С тобой и только с тобой.<br>
+                        Всегда и навсегда,
+                    </div>
+                    <div style="font-family: 'Parisienne', cursive; font-size: 32px; color: var(--sepia); margin-top: 20px;">
+                        Твой Тимка
+                    </div>
+                    <div class="wax-seal" style="bottom: 30px; right: 30px;">
+                        <div class="seal-initials">Т&Р</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn">‹</button>
+        <button class="nav-btn" id="nextBtn">›</button>
+    </div>
+
+    <div class="page-counter">
+        <span id="currentPage">1</span> / <span id="totalPages">6</span>
+    </div>
+
+    <button class="music-toggle" id="musicToggle">♪</button>
+
+    <div class="floating-hearts" id="heartsContainer"></div>
+
+    <div class="secret-message" id="secretMessage">
+        <div style="margin-bottom: 20px;">Ты помнишь нашу первую встречу? Я тогда понял, что хочу быть с тобой всегда.</div>
+        <div style="font-size: 18px; opacity: 0.7;">Твоя улыбка — мое самое большое сокровище</div>
+    </div>
+
+    <audio id="backgroundMusic" loop>
+        <source src="https://assets.codepen.io/1468070/gentle-piano.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Инициализация переменных
+            const totalPages = 6;
+            let currentPage = 1;
+            const pages = document.querySelectorAll('.page');
+            const currentPageEl = document.getElementById('currentPage');
+            const totalPagesEl = document.getElementById('totalPages');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const musicToggle = document.getElementById('musicToggle');
+            const backgroundMusic = document.getElementById('backgroundMusic');
+            const waxSeal = document.getElementById('waxSeal');
+            const secretMessage = document.getElementById('secretMessage');
+            const heartsContainer = document.getElementById('heartsContainer');
+            
+            // Установка общего количества страниц
+            totalPagesEl.textContent = totalPages;
+            
+            // Функция показа страницы
+            function showPage(pageNumber) {
+                // Скрыть все страницы
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Показать выбранную страницу
+                document.getElementById(`page${pageNumber}`).classList.add('active');
+                currentPage = pageNumber;
+                currentPageEl.textContent = currentPage;
+                
+                // Обновить состояние кнопок
+                prevBtn.disabled = currentPage === 1;
+                nextBtn.disabled = currentPage === totalPages;
+            }
+            
+            // Инициализация навигации
+            prevBtn.addEventListener('click', () => {
+                if (currentPage > 1) {
+                    showPage(currentPage - 1);
+                }
+            });
+            
+            nextBtn.addEventListener('click', () => {
+                if (currentPage < totalPages) {
+                    showPage(currentPage + 1);
+                }
+            });
+            
+            // Управление музыкой
+            musicToggle.addEventListener('click', function() {
+                if (backgroundMusic.paused) {
+                    backgroundMusic.play();
+                    musicToggle.style.opacity = '1';
+                    musicToggle.style.transform = 'scale(1.1)';
+                } else {
+                    backgroundMusic.pause();
+                    musicToggle.style.opacity = '0.7';
+                    musicToggle.style.transform = 'scale(1)';
+                }
+            });
+            
+            // Секретное сообщение при клике на печать
+            waxSeal.addEventListener('click', function() {
+                secretMessage.classList.add('show');
+                setTimeout(() => {
+                    secretMessage.classList.remove('show');
+                }, 4000);
+            });
+            
+            // Создание плавающих сердечек
+            function createHearts() {
+                const hearts = ['❤', '💖', '💕', '✨', '🌟'];
+                for (let i = 0; i < 15; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.className = 'heart';
+                        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                        heart.style.left = Math.random() * 100 + 'vw';
+                        heart.style.animationDelay = Math.random() * 5 + 's';
+                        heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                        heartsContainer.appendChild(heart);
+                        
+                        // Удалить сердечко после анимации
+                        setTimeout(() => {
+                            heart.remove();
+                        }, 8000);
+                    }, i * 500);
+                }
+            }
+            
+            // Запуск создания сердечек каждые 10 секунд
+            setInterval(createHearts, 10000);
+            createHearts(); // Первый запуск
+            
+            // Навигация с помощью клавиатуры
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowLeft' && currentPage > 1) {
+                    showPage(currentPage - 1);
+                } else if (e.key === 'ArrowRight' && currentPage < totalPages) {
+                    showPage(currentPage + 1);
+                }
+            });
+            
+            // Инициализация первой страницы
+            showPage(1);
+        });
+    </script>
+</body>
+  </html>
